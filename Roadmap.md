@@ -4,14 +4,14 @@
 
 _Last updated: October 2026 · The plan is informative, not a promise: steps have an order, not dates. The detailed engineering version lives in [`docs/roadmap.md`](https://github.com/SergeyRusinovich/UCenter/blob/main/docs/roadmap.md) — if the two ever disagree, that file wins._
 
-> ⚠️ **Using UCenter on Windows?** Since 1.0.0 your settings are finally saved, but the data folder moved from `%APPDATA%\UCenter` to `%APPDATA%\UCenter\UCenter`. If saved measurements are missing, move `measurements.json` to the new folder. An automatic move is the very first item below.
+> ⚠️ **Using UCenter on Windows?** Since 1.0.0 your settings are finally saved, and the data folder moved from `%APPDATA%\UCenter` to `%APPDATA%\UCenter\UCenter`. The next release moves your saved measurements there automatically on first start. With 1.0.0 itself, move `measurements.json` to the new folder by hand.
 
 ## At a glance
 
 | | Phase | What you get |
 |:-:|---|---|
 | ✅ | **1.0.0** | Native macOS and Windows app, live NMEA/UBX, sky plot, azimuth tool, receiver configuration, four languages |
-| 📋 | **0 · Housekeeping** | Your Windows measurements come back automatically |
+| ✅ | **0 · Housekeeping** | Your Windows measurements come back automatically |
 | 📋 | **1 · Baseline** | Real numbers on speed and memory — the yardstick for everything else |
 | 📋 | **2 · Smoother UI** | The window stays responsive at any data rate and replay speed |
 | 📋 | **3 · Better console** | Instant filters, 10× more history, decoded fields for any message |
@@ -35,18 +35,18 @@ UCenter is not slow today — but nobody has measured *where* it would become sl
 
 ---
 
-## 0 · Housekeeping
+## 0 · Housekeeping ✅
 
 | Status | Item | What changes for you |
 |:-:|---|---|
-| 📋 | Move old Windows measurements automatically | Measurements saved before 1.0.0 appear again, no manual steps |
-| 📋 | Clean up merged branches | A tidier repository for contributors |
-| 📋 | Update CI actions before GitHub retires Node 20 | Nothing visible — builds keep working |
+| ✅ | Move old Windows measurements automatically | Measurements saved before 1.0.0 appear again, no manual steps |
+| ✅ | Clean up merged branches | A tidier repository for contributors |
+| ✅ | Update CI actions before GitHub retires Node 20 | Nothing visible — builds keep working |
 
 <details>
 <summary>Technical details</summary>
 
-On startup, if `measurements.json` is missing in the new data directory but exists in `%APPDATA%\UCenter`, it is moved once and never overwritten. Background: [ADR 0016](https://github.com/SergeyRusinovich/UCenter/blob/main/docs/adr/0016-windows-organization-name.md).
+On startup, if `measurements.json` is missing in the new data directory but exists in `%APPDATA%\UCenter`, it is moved once and never overwritten; if the move fails, the app keeps using the old file. Background: [ADR 0016](https://github.com/SergeyRusinovich/UCenter/blob/main/docs/adr/0016-windows-organization-name.md).
 </details>
 
 ## 1 · Baseline
