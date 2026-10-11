@@ -14,7 +14,7 @@ _Last updated: October 2026 · The plan is informative, not a promise: steps hav
 | ✅ | **0 · Housekeeping** | Your Windows measurements come back automatically |
 | ✅ | **1 · Baseline** | Real numbers on speed and memory — and they changed the plan |
 | ✅ | **2 · Smoother UI** | Dashboard uses 3.5× less CPU, the console 2× less — cooler laptop, longer battery in the field |
-| 📋 | **3 · Better console** | Instant filters, 10× more history, decoded fields for any message |
+| 🚧 | **3 · Better console** | Instant filters, 10× more history, decoded fields for any message |
 | 📋 | **4 · Easier install** | Signed macOS app without warnings, Windows installer |
 | 📋 | **5 · Data & licensing** | Future-proof measurement files, clear map imagery terms |
 
@@ -22,12 +22,13 @@ _Last updated: October 2026 · The plan is informative, not a promise: steps hav
 
 ```mermaid
 flowchart LR
-    R["✅ 1.0.0"] --> P0["✅ 0 · Housekeeping"] --> P1["✅ 1 · Baseline"] --> P2["✅ 2 · Smoother UI"] --> P3["3 · Better console"]
+    R["✅ 1.0.0"] --> P0["✅ 0 · Housekeeping"] --> P1["✅ 1 · Baseline"] --> P2["✅ 2 · Smoother UI"] --> P3["🚧 3 · Better console"]
     P0 --> P4["4 · Easier install"]
     P0 --> P5["5 · Data & licensing"]
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#1b4332
     classDef active fill:#fff3bf,stroke:#e67700,color:#5c3c00
     class R,P0,P1,P2 done
+    class P3 active
 ```
 
 Phases 4 and 5 do not depend on the performance work and can happen at any time after phase 0.
@@ -94,14 +95,14 @@ So the plan changed: instead of moving calculations to a background thread (that
 
 The biggest win was a surprise: every time a number on the Dashboard changed, the whole window was redrawn — 16 times a second. Numbers now update in place, and only the part of the window that changed is drawn.
 
-## 3 · Better console
+## 3 · Better console 🚧
 
 | Status | Item | What changes for you |
 |:-:|---|---|
-| 📋 | A list-based console that lays out only visible lines | Filters and freeze react instantly; history grows from 5,000 to 50,000 messages |
-| 📋 | Message details on selection | Click a line to see every decoded field |
-| 📋 | Repeat the measurements on Windows | The same numbers for Windows users |
-| 📋 | Redraw the compass only when the heading visibly changes | Dashboard below 5 % of a core in the window's own thread |
+| ✅ | A list-based console that lays out only visible lines | Filters and freeze react instantly; history grows from 5,000 to 50,000 messages |
+| ✅ | Message details on selection | Click a line to see every decoded field |
+| 🚧 | Repeat the measurements on Windows — the built-in `--measure` option is ready, a Windows run is pending | The same numbers for Windows users |
+| ✅ | Redraw the compass only when the heading visibly changes | Dashboard below 5 % of a core in the window's own thread |
 
 ## 4 · Easier install
 
