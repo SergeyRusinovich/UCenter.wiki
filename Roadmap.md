@@ -12,7 +12,7 @@ _Last updated: October 2026 · The plan is informative, not a promise: steps hav
 |:-:|---|---|
 | ✅ | **1.0.0** | Native macOS and Windows app, live NMEA/UBX, sky plot, azimuth tool, receiver configuration, four languages |
 | ✅ | **0 · Housekeeping** | Your Windows measurements come back automatically |
-| 📋 | **1 · Baseline** | Real numbers on speed and memory — the yardstick for everything else |
+| 🚧 | **1 · Baseline** | Real numbers on speed and memory — the yardstick for everything else |
 | 📋 | **2 · Smoother UI** | The window stays responsive at any data rate and replay speed |
 | 📋 | **3 · Better console** | Instant filters, 10× more history, decoded fields for any message |
 | 📋 | **4 · Easier install** | Signed macOS app without warnings, Windows installer |
@@ -22,9 +22,13 @@ _Last updated: October 2026 · The plan is informative, not a promise: steps hav
 
 ```mermaid
 flowchart LR
-    R["✅ 1.0.0"] --> P0["0 · Housekeeping"] --> P1["1 · Baseline"] --> P2["2 · Smoother UI"] --> P3["3 · Better console"]
+    R["✅ 1.0.0"] --> P0["✅ 0 · Housekeeping"] --> P1["🚧 1 · Baseline"] --> P2["2 · Smoother UI"] --> P3["3 · Better console"]
     P0 --> P4["4 · Easier install"]
     P0 --> P5["5 · Data & licensing"]
+    classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#1b4332
+    classDef active fill:#fff3bf,stroke:#e67700,color:#5c3c00
+    class R,P0 done
+    class P1 active
 ```
 
 Phases 4 and 5 do not depend on the performance work and can happen at any time after phase 0.
@@ -49,7 +53,7 @@ UCenter is not slow today — but nobody has measured *where* it would become sl
 On startup, if `measurements.json` is missing in the new data directory but exists in `%APPDATA%\UCenter`, it is moved once and never overwritten; if the move fails, the app keeps using the old file. Background: [ADR 0016](https://github.com/SergeyRusinovich/UCenter/blob/main/docs/adr/0016-windows-organization-name.md).
 </details>
 
-## 1 · Baseline
+## 1 · Baseline 🚧
 
 | Status | Item | What changes for you |
 |:-:|---|---|
