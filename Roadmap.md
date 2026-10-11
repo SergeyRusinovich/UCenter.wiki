@@ -1,54 +1,120 @@
-# Roadmap: where UCenter goes after 1.0
+# 🗺️ UCenter Roadmap
 
-UCenter 1.0.0 is out: a native C++20 / Qt 6 viewer and configurator for u-blox M9 receivers on macOS and Windows, with a GUI-independent core, receiver I/O in its own thread, tests without hardware, sanitizers and fuzzing in CI. This page explains what comes next and why, in plain terms. The detailed plan, with a "done when" criterion and a size for every step, is kept in the repository: **[docs/roadmap.md](https://github.com/SergeyRusinovich/UCenter/blob/main/docs/roadmap.md)**. If this page and that file ever disagree, the file wins.
+**What comes after 1.0 — and what it means for you.**
 
-## The rule: measure first
+_Last updated: October 2026 · The plan is informative, not a promise: steps have an order, not dates. The detailed engineering version lives in [`docs/roadmap.md`](https://github.com/SergeyRusinovich/UCenter/blob/main/docs/roadmap.md) — if the two ever disagree, that file wins._
 
-The app is not slow today. Nobody has measured where it would become slow, though, and optimizing by guesswork tends to make code more complicated without making it faster. So the plan starts with numbers — a reference recording and benchmarks — and every optimization ends by repeating the same measurement. A step that does not move the number is not finished.
+> ⚠️ **Using UCenter on Windows?** Since 1.0.0 your settings are finally saved, but the data folder moved from `%APPDATA%\UCenter` to `%APPDATA%\UCenter\UCenter`. If saved measurements are missing, move `measurements.json` to the new folder. An automatic move is the very first item below.
 
-## Phase 0 — Housekeeping
+## At a glance
 
-Small things that should not wait:
+| | Phase | What you get |
+|:-:|---|---|
+| ✅ | **1.0.0** | Native macOS and Windows app, live NMEA/UBX, sky plot, azimuth tool, receiver configuration, four languages |
+| 📋 | **0 · Housekeeping** | Your Windows measurements come back automatically |
+| 📋 | **1 · Baseline** | Real numbers on speed and memory — the yardstick for everything else |
+| 📋 | **2 · Smoother UI** | The window stays responsive at any data rate and replay speed |
+| 📋 | **3 · Better console** | Instant filters, 10× more history, decoded fields for any message |
+| 📋 | **4 · Easier install** | Signed macOS app without warnings, Windows installer |
+| 📋 | **5 · Data & licensing** | Future-proof measurement files, clear map imagery terms |
 
-- **Windows users keep their measurements.** Since 1.0.0, settings are finally saved on Windows ([ADR 0016](https://github.com/SergeyRusinovich/UCenter/blob/main/docs/adr/0016-windows-organization-name.md)). As a side effect, the data folder moved from `%APPDATA%\UCenter` to `%APPDATA%\UCenter\UCenter`. The app will move an old `measurements.json` to the new place on first start. Until then you can move the file by hand.
-- Old branches are deleted, and CI actions are updated before GitHub drops Node 20.
+**Legend:** ✅ Shipped · 🚧 In progress · 📋 Planned · 🔍 Only if measurements show it is needed · ❌ Not planned
 
-## Phase 1 — A baseline
+```mermaid
+flowchart LR
+    R["✅ 1.0.0"] --> P0["0 · Housekeeping"] --> P1["1 · Baseline"] --> P2["2 · Smoother UI"] --> P3["3 · Better console"]
+    P0 --> P4["4 · Easier install"]
+    P0 --> P5["5 · Data & licensing"]
+```
 
-A ten-minute recording at 10 Hz with every message type enabled becomes the reference workload. Benchmarks measure the frame reader and the navigation and satellite models on it. A profile of the app replaying it at 1×, 4× and maximum speed shows how busy the GUI thread is. These numbers are the yardstick for everything below.
+Phases 4 and 5 do not depend on the performance work and can happen at any time after phase 0.
 
-## Phase 2 — Computation off the GUI thread
+## 📏 How we decide: measure first
 
-Frames are already decoded in the reader thread. The navigation solution and satellite tracking still run in the GUI thread, one message at a time, and the screens refresh on timers even when their tab is hidden. The plan, in three steps:
+UCenter is not slow today — but nobody has measured *where* it would become slow. So every performance step starts from a number and ends by measuring again. If the number does not move, the step is not done.
 
-1. deliver frames in batches instead of one signal per frame;
-2. refresh only the tab you are looking at;
-3. move the navigation and satellite models into the reader thread and send the screens ready-made snapshots ([ADR 0018](https://github.com/SergeyRusinovich/UCenter/blob/main/docs/adr/0018-receiver-model-in-reader-thread.md), proposed).
+---
 
-After this the GUI thread only paints. The output rate of the receiver and the replay speed no longer affect how responsive the window is.
+## 0 · Housekeeping
 
-## Phase 3 — Interface
+| Status | Item | What changes for you |
+|:-:|---|---|
+| 📋 | Move old Windows measurements automatically | Measurements saved before 1.0.0 appear again, no manual steps |
+| 📋 | Clean up merged branches | A tidier repository for contributors |
+| 📋 | Update CI actions before GitHub retires Node 20 | Nothing visible — builds keep working |
 
-- **A faster console.** The live NMEA/UBX stream moves to a list model that formats only the visible lines. Filters and freeze become instant, and the console can keep ten times more history.
-- **Message details.** Selecting a line in the console will show the decoded fields of that message.
-- **Smoother map panning**, by decoding map tiles in background threads. This is done only if the profile from phase 1 shows that tile decoding actually costs frames.
+<details>
+<summary>Technical details</summary>
 
-## Phase 4 — CI and delivery
+On startup, if `measurements.json` is missing in the new data directory but exists in `%APPDATA%\UCenter`, it is moved once and never overwritten. Background: [ADR 0016](https://github.com/SergeyRusinovich/UCenter/blob/main/docs/adr/0016-windows-organization-name.md).
+</details>
 
-- A CI run takes about ten minutes, almost all of it in the Linux checks run one after another. Splitting them into parallel jobs and caching compiler output should bring a run down to about four minutes.
-- **macOS:** a signed and notarized DMG, so the app opens without a Gatekeeper warning.
-- **Windows:** an installer with a Start menu entry, in addition to the ZIP.
+## 1 · Baseline
 
-## Phase 5 — Data and compliance
+| Status | Item | What changes for you |
+|:-:|---|---|
+| 📋 | A 10-minute reference recording at 10 Hz with all messages enabled | A shared, repeatable test drive for every change |
+| 📋 | Benchmarks for the parser and the navigation and satellite models | Regressions in speed get caught |
+| 📋 | A profile of the app replaying at 1×, 4× and maximum speed | We know where time actually goes |
 
-- `measurements.json` gets a format version, so that future changes can migrate old files safely.
-- The Google satellite imagery source is either removed or made opt-in before wider distribution, since its terms do not allow direct tile access for public use.
+## 2 · Smoother UI
 
-## What is deliberately not planned
+Today the navigation solution and satellite tracking run in the same thread that draws the window, one message at a time, and hidden tabs keep redrawing.
 
-- **A QML interface.** The app keeps Qt Widgets. The layered structure and presentation models in the core give the testability that MVVM is usually chosen for, without rewriting the interface and the hand-drawn map ([ADR 0017](https://github.com/SergeyRusinovich/UCenter/blob/main/docs/adr/0017-layers-and-presentation-models.md)).
-- **Switching the language without reopening the window.** The language changes rarely, and reopening the window is much simpler than retranslating every widget.
+| Status | Item | What changes for you |
+|:-:|---|---|
+| 📋 | Deliver receiver messages in batches | Less overhead at high output rates |
+| 📋 | Redraw only the tab you are looking at | Less CPU use, cooler laptop in the field |
+| 📋 | Compute position and satellites in the background thread | The window stays smooth at any rate and replay speed |
 
-## Following progress
+<details>
+<summary>Technical details</summary>
 
-Every architectural change gets a record in [docs/adr](https://github.com/SergeyRusinovich/UCenter/tree/main/docs/adr) before or with the code. Each step of the roadmap lands on `main` through a branch that passes CI on macOS, Windows and Linux. Releases are tagged `v*` and published under [Releases](https://github.com/SergeyRusinovich/UCenter/releases).
+A `ReceiverModel` in the reader thread owns the navigation and satellite models and sends the screens ready-made snapshots: position at most 10 times a second and only when it changed, satellites once a second. Proposed in [ADR 0018](https://github.com/SergeyRusinovich/UCenter/blob/main/docs/adr/0018-receiver-model-in-reader-thread.md).
+</details>
+
+## 3 · Better console
+
+| Status | Item | What changes for you |
+|:-:|---|---|
+| 📋 | A list-based console that formats only visible lines | Filters and freeze react instantly; history grows from 5,000 to 50,000 messages |
+| 📋 | Message details on selection | Click a line to see every decoded field |
+| 🔍 | Decode map tiles in background threads | Smoother panning over satellite imagery on Retina screens |
+
+## 4 · Easier install
+
+| Status | Item | What changes for you |
+|:-:|---|---|
+| 📋 | Faster CI: parallel checks and compiler caching | Fixes and releases reach you sooner (a CI run drops from ~10 to ~4 minutes) |
+| 📋 | Signed and notarized macOS app | Opens on first launch without a Gatekeeper warning |
+| 📋 | Windows installer with a Start menu entry | Install and uninstall like any other Windows app; the ZIP stays available |
+
+## 5 · Data & licensing
+
+| Status | Item | What changes for you |
+|:-:|---|---|
+| 📋 | A version number in `measurements.json` | Future updates can upgrade your saved measurements safely |
+| 📋 | Remove Google imagery or make it opt-in | Map sources whose terms allow public use |
+
+---
+
+## ❌ Not planned
+
+| Idea | Why not |
+|---|---|
+| A QML / Qt Quick interface | A full rewrite of the interface and the map for benefits — animation, touch — that a desktop receiver tool does not need. See [ADR 0017](https://github.com/SergeyRusinovich/UCenter/blob/main/docs/adr/0017-layers-and-presentation-models.md). |
+| Switching the language without reopening the window | The language changes rarely; reopening the window is far simpler than retranslating every widget. |
+
+## ❓ FAQ
+
+**When will a phase be ready?**
+There are no dates. Phases are done in order, and each step lands on `main` only after CI passes on macOS, Windows and Linux.
+
+**How do I get the new versions?**
+From [Releases](https://github.com/SergeyRusinovich/UCenter/releases): a `.dmg` for macOS and a `.zip` for Windows.
+
+**I have an idea or found a bug.**
+Open an [issue](https://github.com/SergeyRusinovich/UCenter/issues). A recording of the receiver stream (**Record** in the connection panel) makes bugs much easier to reproduce.
+
+**Why is the code shaped this way?**
+Every architectural decision is written down in the [Architecture Decision Records](https://github.com/SergeyRusinovich/UCenter/tree/main/docs/adr).
