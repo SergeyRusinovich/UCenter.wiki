@@ -15,7 +15,7 @@ _Last updated: October 2026 · The plan is informative, not a promise: steps hav
 | ✅ | **1 · Baseline** | Real numbers on speed and memory — and they changed the plan |
 | ✅ | **2 · Smoother UI** | Dashboard uses 3.5× less CPU, the console 2× less — cooler laptop, longer battery in the field |
 | ✅ | **3 · Better console** | Instant filters, 10× more history, decoded fields for any message |
-| 📋 | **4 · Easier install** | Signed macOS app without warnings, Windows installer |
+| 🚧 | **4 · Easier install** | Signed macOS app without warnings, Windows installer |
 | 📋 | **5 · Data & licensing** | Future-proof measurement files, clear map imagery terms |
 
 **Legend:** ✅ Shipped · 🚧 In progress · 📋 Planned · 🔍 Only if measurements show it is needed · ❌ Not planned
@@ -23,11 +23,12 @@ _Last updated: October 2026 · The plan is informative, not a promise: steps hav
 ```mermaid
 flowchart LR
     R["✅ 1.0.0"] --> P0["✅ 0 · Housekeeping"] --> P1["✅ 1 · Baseline"] --> P2["✅ 2 · Smoother UI"] --> P3["✅ 3 · Better console"]
-    P0 --> P4["4 · Easier install"]
+    P0 --> P4["🚧 4 · Easier install"]
     P0 --> P5["5 · Data & licensing"]
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#1b4332
     classDef active fill:#fff3bf,stroke:#e67700,color:#5c3c00
     class R,P0,P1,P2,P3 done
+    class P4 active
 ```
 
 Phases 4 and 5 do not depend on the performance work and can happen at any time after phase 0.
@@ -101,7 +102,7 @@ The biggest win was a surprise: every time a number on the Dashboard changed, th
 | ✅ | A list-based console that lays out only visible lines | Filters and freeze react instantly; history grows from 5,000 to 50,000 messages |
 | ✅ | Message details on selection | Click a line to see every decoded field |
 | 🚧 | Repeat the measurements on Windows — the app runs and replays fine on GitHub's Windows machines, but they have no screen, so drawing can only be measured on a real Windows PC | The same numbers for Windows users |
-| ✅ | Redraw the compass only when the heading visibly changes | Dashboard below 5 % of a core in the window's own thread |
+| ✅ | Redraw the compass only when the heading visibly changes; Dashboard numbers update about three times a second | The Dashboard now uses **about 5 % of a core instead of 7.5 %** (6 % instead of 13 % at 4× replay) |
 
 ### 📊 What changed
 
@@ -110,11 +111,11 @@ The biggest win was a surprise: every time a number on the Dashboard changed, th
 - At 4× replay speed the console uses **9 % of a core instead of 13 %**: it no longer gets more expensive as data arrives faster.
 - Click any line to see **every field of the message**; hover a long line to read it in full.
 
-## 4 · Easier install
+## 4 · Easier install 🚧
 
 | Status | Item | What changes for you |
 |:-:|---|---|
-| 📋 | Faster CI: parallel checks and compiler caching | Fixes and releases reach you sooner (a CI run drops from ~10 to ~4 minutes) |
+| ✅ | Faster CI: parallel checks and compiler caching | Fixes and releases reach you sooner: a CI run now takes **about 4 minutes instead of 10** |
 | 📋 | Signed and notarized macOS app | Opens on first launch without a Gatekeeper warning |
 | 📋 | Windows installer with a Start menu entry | Install and uninstall like any other Windows app; the ZIP stays available |
 
