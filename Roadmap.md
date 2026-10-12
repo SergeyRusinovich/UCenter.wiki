@@ -116,7 +116,7 @@ The biggest win was a surprise: every time a number on the Dashboard changed, th
 | Status | Item | What changes for you |
 |:-:|---|---|
 | ✅ | Faster CI: parallel checks and compiler caching | Fixes and releases reach you sooner: a CI run now takes **about 4 minutes instead of 10** |
-| 📋 | Signed and notarized macOS app | Opens on first launch without a Gatekeeper warning |
+| 🚧 | Signed and notarized macOS app | Opens on first launch without a Gatekeeper warning. Signing with the Developer ID is ready; notarization waits for Apple credentials |
 | 📋 | Windows installer with a Start menu entry | Install and uninstall like any other Windows app; the ZIP stays available |
 
 ## 5 · Data & licensing
