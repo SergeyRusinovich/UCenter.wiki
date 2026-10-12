@@ -16,7 +16,7 @@ _Last updated: October 2026 · The plan is informative, not a promise: steps hav
 | ✅ | **2 · Smoother UI** | Dashboard uses 3.5× less CPU, the console 2× less — cooler laptop, longer battery in the field |
 | ✅ | **3 · Better console** | Instant filters, 10× more history, decoded fields for any message |
 | 🚧 | **4 · Easier install** | Signed macOS app without warnings, Windows installer |
-| 📋 | **5 · Data & licensing** | Future-proof measurement files, clear map imagery terms |
+| ✅ | **5 · Data & licensing** | Future-proof measurement files, clear map imagery terms |
 
 **Legend:** ✅ Shipped · 🚧 In progress · 📋 Planned · 🔍 Only if measurements show it is needed · ❌ Not planned
 
@@ -24,10 +24,10 @@ _Last updated: October 2026 · The plan is informative, not a promise: steps hav
 flowchart LR
     R["✅ 1.0.0"] --> P0["✅ 0 · Housekeeping"] --> P1["✅ 1 · Baseline"] --> P2["✅ 2 · Smoother UI"] --> P3["✅ 3 · Better console"]
     P0 --> P4["🚧 4 · Easier install"]
-    P0 --> P5["5 · Data & licensing"]
+    P0 --> P5["✅ 5 · Data & licensing"]
     classDef done fill:#d3f9d8,stroke:#2b8a3e,color:#1b4332
     classDef active fill:#fff3bf,stroke:#e67700,color:#5c3c00
-    class R,P0,P1,P2,P3 done
+    class R,P0,P1,P2,P3,P5 done
     class P4 active
 ```
 
@@ -119,12 +119,12 @@ The biggest win was a surprise: every time a number on the Dashboard changed, th
 | 🚧 | Signed and notarized macOS app | Opens on first launch without a Gatekeeper warning. Signing with the Developer ID is ready; notarization waits for Apple credentials |
 | ✅ | Windows installer (MSI) with a Start menu entry | Install, upgrade and uninstall like any other Windows app — for all users of the computer; the ZIP stays available |
 
-## 5 · Data & licensing
+## 5 · Data & licensing ✅
 
 | Status | Item | What changes for you |
 |:-:|---|---|
-| 📋 | A version number in `measurements.json` | Future updates can upgrade your saved measurements safely |
-| 📋 | Remove Google imagery or make it opt-in | Map sources whose terms allow public use |
+| ✅ | A version number in `measurements.json` | Future updates can upgrade your saved measurements safely |
+| ✅ | Google imagery only after you accept its terms | Map sources whose terms allow public use |
 
 ---
 
